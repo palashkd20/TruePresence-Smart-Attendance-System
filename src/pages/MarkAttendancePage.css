@@ -1,0 +1,57 @@
+.mark-page {
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #383838, #111 65%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  color: white;
+}
+.mark-card {
+  width: min(430px, 100%);
+  border: 1px solid rgba(255,255,255,0.18);
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(18px);
+  border-radius: 28px;
+  padding: 28px;
+  box-shadow: 0 24px 80px rgba(0,0,0,0.45);
+}
+.mark-card h1 { margin: 0; font-size: 34px; }
+.mark-subtitle { opacity: 0.72; margin-top: 6px; }
+.mark-session-box {
+  display: grid;
+  gap: 8px;
+  padding: 16px;
+  border-radius: 18px;
+  background: rgba(255,255,255,0.1);
+  margin: 18px 0;
+}
+.mark-session-box span { opacity: 0.82; font-size: 14px; }
+.mark-form { display: grid; gap: 12px; }
+.mark-form input {
+  height: 46px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.18);
+  background: rgba(255,255,255,0.92);
+  color: #111;
+  padding: 0 14px;
+  font-weight: 700;
+}
+.mark-form button, .mark-verified button {
+  height: 48px;
+  border: 0;
+  border-radius: 999px;
+  background: white;
+  color: #111;
+  font-weight: 900;
+  cursor: pointer;
+}
+.mark-verified { display: grid; gap: 12px; }
+.mark-student-name { font-size: 24px; font-weight: 900; }
+.mark-message {
+  margin-top: 16px;
+  padding: 12px;
+  border-radius: 14px;
+  background: rgba(0,0,0,0.26);
+  line-height: 1.4;
+}

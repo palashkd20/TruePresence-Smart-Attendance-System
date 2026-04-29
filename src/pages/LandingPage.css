@@ -1,0 +1,287 @@
+
+@font-face {
+  
+  font-family: "Bauhaus93";
+  src: local("Bauhaus 93");
+}
+
+.landing-page {
+  min-height: 100vh;
+  height: 100vh;
+  background: 0000;
+  color: white;
+  overflow: hidden;
+}
+
+.landing-shell {
+  height: 100vh;
+  margin: 0 auto;
+  box-sizing: border-box;
+  overflow: hidden;
+  position: relative;
+}
+
+.landing-scale {
+  width: 100%;
+  height: 100%;
+  transform-origin: top center;
+  position: relative;
+}
+
+.landing-topbar {
+  display: flex;
+  align-items: center;       /* vertically center logo row & nav */
+  justify-content: space-between;
+  padding-top: 8px;
+  position: relative;
+  z-index: 20;
+}
+
+.landing-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.landing-menu-btn {
+  border: none;
+  outline: none;
+  cursor: pointer;
+  color: white;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 10px 24px rgba(0, 0, 0, 0.24);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.landing-top-logo {
+  object-fit: contain;
+  display: block;
+}
+
+/* ── NAV ── */
+.landing-nav {
+  display: flex;
+  align-items: center;      /* all items on same baseline */
+}
+
+/* Each nav item is a stacking context for the pill + label */
+.landing-nav-item-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  /* give each item a fixed height so the pill can center within it */
+  height: 42px;
+  padding: 0 4px;
+  min-width: 80px;
+}
+
+/* The sliding pill — absolutely fills behind the text */
+.landing-nav-active {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  /* width/height come from inline style */
+  top: 20%;
+  left: -10%;
+  transform: translate(-50%, -50%);
+}
+
+/* Text sits on top of the pill */
+.landing-nav-text {
+  position: relative;
+  z-index: 1;
+  font-family: "RockSalt", cursive;
+  color: white;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* ── DROPDOWN ── */
+.landing-dropdown {
+  position: absolute;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 20px 40px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  overflow: hidden;
+}
+
+.landing-dropdown-inner {
+  display: flex;
+  flex-direction: column;
+  padding: 24px 22px;
+}
+
+.landing-dropdown-item {
+  border: none;
+  background: transparent;
+  color: white;
+  text-align: left;
+  cursor: pointer;
+  font-family: "RockSalt", cursive;
+  line-height: 1.15;
+}
+
+/* ── MAIN ── */
+.landing-main {
+  position: relative;
+  width: 100%;
+  height: calc(100vh - 100px);
+}
+
+/* Hero text elements — all positioned absolute, centered via JS */
+.landing-title,
+.landing-subtitle,
+.landing-serial {
+  position: absolute;
+  z-index: 6;
+  color: white;
+  line-height: 0.95;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.landing-subtitle {
+  line-height: 1.02;
+}
+
+.landing-serial {
+  line-height: 1.02;
+}
+
+.landing-hero-gif,
+.landing-laptop,
+.landing-phone {
+  position: absolute;
+  display: block;
+  object-fit: contain;
+}
+
+/* ── CURVE ── */
+.landing-curve-wrap {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.landing-curve-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 40% 55%, rgba(255, 145, 76, 0.18), transparent 24%),
+    radial-gradient(circle at 66% 58%, rgba(146, 119, 255, 0.14), transparent 22%);
+  filter: blur(40px);
+  animation: curveGlowPulse 4s ease-in-out infinite;
+}
+
+.landing-curve-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes curveGlowPulse {
+  0%   { opacity: 0.45; transform: scale(0.98); }
+  50%  { opacity: 1;    transform: scale(1.02); }
+  100% { opacity: 0.45; transform: scale(0.98); }
+}
+
+/* ── SIDE CARD ── */
+.landing-side-card {
+  position: absolute;
+  display: block;
+  object-fit: contain;
+}
+
+/* ── QUOTE ── */
+.landing-quote {
+  position: absolute;
+  z-index: 6;
+  color: white;
+}
+
+/* ── FOOTER ── */
+.landing-footer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 12;
+}
+
+.landing-socials {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  pointer-events: auto;
+}
+
+.landing-social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.95;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.landing-social-link:hover {
+  transform: translateY(-2px);
+  opacity: 1;
+}
+
+.landing-bottom-logo {
+  position: absolute;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+}
+
+.landing-bottom-line {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.92);
+  z-index: 14;
+  border-radius: 999px;
+}
+
+.landing-page ::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+/* ── LAPTOP ANIMATION ── */
+.landing-laptop-wrap {
+  position: absolute;
+  z-index: 4;
+  /* height follows the tallest image naturally */
+}
+
+.landing-laptop-frame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+  will-change: opacity;
+}
+
+/* Set wrapper height to match frame aspect ratio so layout doesn't collapse */
+.landing-laptop-wrap::before {
+  content: "";
+  display: block;
+  padding-top: 66%; /* adjust to match your image's height/width ratio */
+}

@@ -1,0 +1,446 @@
+.attendance-page {
+  min-height: 100vh;
+  height: 100vh;
+  background: #161616;
+  overflow: hidden;
+  color: white;
+}
+
+.attendance-shell {
+  height: 100vh;
+  margin: 0 auto;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.attendance-scale {
+  width: 100%;
+  height: 100%;
+  transform-origin: top center;
+  position: relative;
+}
+
+.attendance-topbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding-top: 8px;
+  position: relative;
+  z-index: 10;
+}
+
+.attendance-topbar-left {
+  display: flex;
+  align-items: center;
+}
+
+.attendance-nav {
+  display: flex;
+  align-items: center;
+  position: relative;
+  margin-top: 8px;
+}
+
+.attendance-nav-button {
+  position: relative;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.attendance-nav-text {
+  font-family: "RockSalt", cursive;
+  color: white;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.attendance-nav-indicator {
+  position: absolute;
+  border-radius: 0;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 0 16px rgba(255, 255, 255, 0.18);
+}
+
+.attendance-main {
+  display: flex;
+  height: calc(100vh - 92px);
+  margin-top: 8px;
+}
+
+.attendance-left {
+  position: relative;
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-start;
+}
+
+.attendance-right {
+  position: relative;
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-start;
+}
+
+/* LEFT POSTER */
+.attendance-poster-wrap {
+  position: relative;
+  overflow: visible;
+}
+
+.attendance-poster-img,
+.attendance-qr-ticket {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.attendance-poster-img { z-index: 1; }
+.attendance-qr-ticket  { z-index: 2; }
+
+/* CLOCK WRAP */
+.attendance-clock-wrap {
+  position: absolute;
+}
+
+/* TICKETS */
+.attendance-bottom-tickets-viewport {
+  position: absolute;
+  overflow: hidden;
+}
+
+.attendance-bottom-tickets-track {
+  display: flex;
+  align-items: flex-end;
+  width: max-content;
+  will-change: transform;
+  animation: attendanceTicketRun linear infinite;
+}
+
+.attendance-ticket-card {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.attendance-bottom-ticket {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.ticket-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.ticket-black-big {
+  position: absolute;
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 800;
+  color: #111111;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  white-space: pre-line;
+}
+
+.ticket-black-meta {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 900;
+  color: #111111;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.ticket-black-rightcol {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 900;
+  color: #111111;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.ticket-black-barcode-text {
+  position: absolute;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 900;
+  color: #111111;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@keyframes attendanceTicketRun {
+  0%   { transform: translateX(100vw); }
+  100% { transform: translateX(-100%); }
+}
+
+/* ==============================================
+   FLIP CLOCK
+   ============================================== */
+
+.fc-wrap {
+  display: flex;
+  align-items: center;
+}
+
+.fc-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.fc-digits {
+  display: flex;
+}
+
+.fc-label {
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: #c8bfb4;
+  text-transform: uppercase;
+}
+
+.fc-sep {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.fc-sep-dot {
+  border-radius: 50%;
+  background: #4a413a;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.5);
+  display: block;
+}
+
+/* card shell */
+.fc-card {
+  position: relative;
+}
+
+/* static background — always shows current value in both halves */
+.fc-bg {
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow:
+    0 6px 20px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+.fc-bg-top {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 50%;
+  background: #1e1e1e;
+  border-radius: 6px 6px 0 0;
+  border-bottom: 1px solid #000;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.fc-bg-bottom {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 50%;
+  background: #252525;
+  border-radius: 0 0 6px 6px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+/* upper flap — sits over the top half, folds down (rotates toward viewer) */
+.fc-flap-upper {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 50%;
+  transform-origin: center bottom;
+  transform-style: preserve-3d;
+  z-index: 4;
+  border-radius: 6px 6px 0 0;
+  overflow: hidden;
+}
+
+/* lower flap — sits over the bottom half, starts folded back and unfolds down */
+.fc-flap-lower {
+  position: absolute;
+  top: 50%; left: 0; right: 0;
+  height: 50%;
+  transform-origin: center top;
+  transform-style: preserve-3d;
+  z-index: 3;
+  border-radius: 0 0 6px 6px;
+  overflow: hidden;
+}
+
+/* flap face shared */
+.fc-flap-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+}
+
+.fc-flap-face--front-upper {
+  background: #1e1e1e;
+  border-radius: 6px 6px 0 0;
+  align-items: flex-end;
+}
+
+.fc-flap-face--back-upper {
+  background: #252525;
+  transform: rotateX(180deg);
+  align-items: flex-start;
+}
+
+.fc-flap-face--front-lower {
+  background: #252525;
+  border-radius: 0 0 6px 6px;
+  align-items: flex-start;
+}
+
+/* shadow overlay on upper flap while it folds */
+.fc-flap-upper--folding::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.22);
+  pointer-events: none;
+  z-index: 5;
+  border-radius: 6px 6px 0 0;
+}
+
+/* digit typography */
+.fc-flip-digit {
+  font-family: "Arial Black", Arial, sans-serif;
+  font-weight: 900;
+  line-height: 1;
+  color: #f0ece6;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+  user-select: none;
+  position: absolute;
+}
+
+.fc-flip-word {
+  font-family: "Arial Black", Arial, sans-serif;
+  font-weight: 900;
+  line-height: 1;
+  color: #f0ece6;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+  user-select: none;
+  position: absolute;
+  letter-spacing: -1px;
+}
+
+/* top-half elements anchor to the bottom of the clip */
+.fc-bg-top .fc-flip-digit,
+.fc-bg-top .fc-flip-word,
+.fc-flap-face--front-upper .fc-flip-digit,
+.fc-flap-face--front-upper .fc-flip-word {
+  bottom: 0;
+}
+
+/* hinge bar */
+.fc-hinge {
+  position: absolute;
+  top: 50%; left: 0; right: 0;
+  height: 2px;
+  background: #000;
+  transform: translateY(-50%);
+  z-index: 10;
+}
+
+.fc-hinge-dot {
+  position: absolute;
+  top: 50%; left: 4px;
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: #111;
+  transform: translateY(-50%);
+}
+
+.fc-hinge-dot--right {
+  left: auto;
+  right: 4px;
+}
+/* FINAL QR INTEGRATION ADDITIONS */
+.attendance-real-qr {
+  position: absolute;
+  z-index: 9999;
+  background: #ffffff;
+  border: 8px solid #111;
+  border-radius: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #111;
+  text-align: center;
+  font-weight: 900;
+  padding: 8px;
+  box-shadow: 0 18px 60px rgba(0,0,0,0.35);
+}
+
+.attendance-session-panel {
+  position: absolute;
+  min-width: 560px;
+  padding: 26px 30px;
+  border-radius: 32px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.16);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 25px 80px rgba(0,0,0,0.28);
+}
+
+.attendance-countdown {
+  font-family: "Doto", monospace;
+  font-size: 92px;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  line-height: 1;
+}
+
+.attendance-session-title {
+  margin-top: 12px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 15px;
+  letter-spacing: 0.35em;
+  opacity: 0.76;
+}
+
+.attendance-session-grid {
+  margin-top: 22px;
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 12px 18px;
+  color: white;
+}
+
+.attendance-session-grid span {
+  opacity: 0.55;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+}
+
+.attendance-session-grid b {
+  font-size: 16px;
+}

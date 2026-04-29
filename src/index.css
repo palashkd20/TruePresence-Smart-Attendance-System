@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Niagara";
+  src: url("/fonts/NiagaraSolid.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "RockSalt";
+  src: url("/fonts/RockSalt-Regular.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Mogra";
+  src: url("/fonts/Mogra-Regular.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "BankGothic";
+  src: url("/fonts/Bank%20Gothic%20Medium%20BT.ttf") format("truetype");
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  width: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  overflow-x: hidden;
+  background: black;
+}
